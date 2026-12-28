@@ -1,0 +1,10 @@
+{
+  "kind": "evm_contracts",
+  "contracts": [
+    {
+      "contract": "TimeLockMerkleDropH03",
+      "constructorArgs": []
+    }
+  ],
+  "notes": "Deploys one standalone Solidity 0.8.24 contract on Sepolia for Secret Santa Hour 03: Telegraph Key: Dot, Dash, and Pairwise Distinct Signals. TLMD03 is a non-token Merkle claim vault with totalSupply() = 0, zero fees, no pausing and no upgradeability. Baked-in constants: DROP_HOUR = 3; UNLOCK_AT = 1798660800 (inclusive); EXPIRES_AT = 1798747200 (exclusive), an exact 86400-second claim window; MERKLE_ROOT = 0x9c378e0f6ea13323832f25efa09a44f24ff102f248d421af6697ce35d272e8f1. The zero-argument constructor has no timestamp restriction. Owner is fixed in source at 0x293a101c65a367263141e0f354f1c6fcd190cef3; its only privilege is ReentrancyGuard-protected sweepAfterExpiry of optional native ETH at or after EXPIRES_AT. Claims record the claimant, supplied leaf and timestamp once per bitmap index; proofs do not bind the leaf to the index or claimant. Deployment requires no ETH funding or initialization calls."
+}
